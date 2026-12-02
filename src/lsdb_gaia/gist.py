@@ -6,7 +6,7 @@ tables are inner-joined to it on `source_id`, as flat columns for tables with on
 source, and as nested columns for tables in `NESTED_TABLES`.
 
 NB: This was copied directly from Kostya's gist, and **should** be more thoroughly vetted:
-https://gist.github.com/hombit/02cc3b580236a239efbe70b7e1380b3d 
+https://gist.github.com/hombit/02cc3b580236a239efbe70b7e1380b3d
 """
 
 import difflib
