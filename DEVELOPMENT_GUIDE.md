@@ -1,4 +1,4 @@
-# lsdb_gaia Development Guide
+# lsdb-gaia Development Guide
 
 This document provides a guide for contributing to the development of this project, and can include information such as design principles, core abstractions, API conventions, development workflow, and best-practices.
 

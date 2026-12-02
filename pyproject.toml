@@ -1,6 +1,6 @@
 
 [project]
-name = "lsdb_gaia"
+name = "lsdb-gaia"
 license = "MIT"
 license-files = ["LICENSE"]
 readme = "README.md"
@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.urls]
-"Source Code" = "https://github.com/astronomy-commons/lsdb_gaia"
+"Source Code" = "https://github.com/astronomy-commons/lsdb-gaia"
 
 # On a mac, install optional dependencies with `pip install '.[dev]'` (include the single quotes)
 [project.optional-dependencies]
