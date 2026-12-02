@@ -1,4 +1,4 @@
-from lsdb_gaia.gist import open_gaia_dr4
+from lsdb_gaia.dr4 import open_gaia_dr4
 
 from ._version import __version__
 

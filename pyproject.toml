@@ -18,8 +18,12 @@ classifiers = [
 dynamic = ["version"]
 requires-python = ">=3.11"
 dependencies = [
+    "hats",
     "lsdb",
+    "nested-pandas",
+    "pyarrow",
     "s3fs",
+    "universal-pathlib",
 ]
 
 [project.urls]
@@ -41,6 +45,9 @@ requires = [
     "setuptools_scm>=6.2", # Gets release version from git. Makes it available programmatically
 ]
 build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-data]
+"lsdb_gaia.dr4" = ["gaia_source_hats/*", "gaia_source_hats/dataset/*"]
 
 [tool.setuptools_scm]
 write_to = "src/lsdb_gaia/_version.py"
