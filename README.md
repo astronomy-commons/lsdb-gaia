@@ -20,6 +20,8 @@ And that's it!
 
 ## Accessing Gaia DR4
 
+Below is an exapmle to pull in some smaller reference tables from Gaia DR4, including only the columns of interest.
+
 ```
 import lsdb
 import lsdb_gaia
