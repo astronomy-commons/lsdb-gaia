@@ -6,40 +6,43 @@ Utilities for connecting Gaia DR4 with LSDB
 [![Template](https://img.shields.io/badge/Template-LINCC%20Frameworks%20Python%20Project%20Template-brightgreen)](https://lincc-ppt.readthedocs.io/en/latest/)
 
 [![PyPI](https://img.shields.io/pypi/v/lsdb_gaia?color=blue&logo=pypi&logoColor=white)](https://pypi.org/project/lsdb_gaia/)
-[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/astronomy-commons/lsdb_gaia/smoke-test.yml)](https://github.com/astronomy-commons/lsdb_gaia/actions/workflows/smoke-test.yml)
-[![Codecov](https://codecov.io/gh/astronomy-commons/lsdb_gaia/branch/main/graph/badge.svg)](https://codecov.io/gh/astronomy-commons/lsdb_gaia)
 
 This project was automatically generated using the LINCC-Frameworks
 [python-project-template](https://github.com/lincc-frameworks/python-project-template).
 
-A repository badge was added to show that this project uses the python-project-template, however it's up to
-you whether or not you'd like to display it!
-
-For more information about the project template see the
-[documentation](https://lincc-ppt.readthedocs.io/en/latest/).
-
-## Dev Guide - Getting Started
-
-Before installing any dependencies or writing code, it's a great idea to create a
-virtual environment. LINCC-Frameworks engineers primarily use `conda` to manage virtual
-environments. If you have conda installed locally, you can run the following to
-create and activate a new environment.
+## Installing
 
 ```
->> conda create -n <env_name> python=3.13
->> conda activate <env_name>
+pip install lsdb_gaia
 ```
 
-Once you have created a new environment, you can install this project for local
-development using the following commands:
+And that's it!
+
+## Accessing Gaia DR4
 
 ```
->> ./.setup_dev.sh
->> conda install pandoc
+import lsdb
+import lsdb_gaia
+from dask.distributed import Client
+
+catalog = lsdb_gaia.open_gaia_dr4(
+    {
+        "rvs_epoch_parameters_single": ["rv_validity_flag", "radial_velocity", "radial_velocity_error", "obs_time_rv"],
+        "dr3_neighbourhood": ["dr3_source_id"]
+    },
+    search_filter=lsdb.ConeSearch(ra=13.15, dec=-72.8, radius_arcsec=2*3600)
+)
+
+# preview few rows:
+head = catalog.head()
+display(head)
+
+# get all the data
+with Client(n_workers=2, threads_per_worker=1) as client:
+    display(client)
+    df = catalog.compute()
+
+# save dataframe, read back with nested_pandas.read_parquet("results.parquet")
+df.to_parquet("results.parquet")
 ```
 
-Notes:
-1. `./.setup_dev.sh` will initialize pre-commit for this local repository, so
-   that a set of tests will be run prior to completing a local commit. For more
-   information, see the Python Project Template documentation on
-   [pre-commit](https://lincc-ppt.readthedocs.io/en/latest/practices/precommit.html)
