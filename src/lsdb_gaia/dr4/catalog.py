@@ -2,8 +2,9 @@
 
 import lsdb
 
+from lsdb_gaia.dr4.hats_metadata import gaia_source_hats_dir
 from lsdb_gaia.dr4.join import empty_frame, join, join_partition
-from lsdb_gaia.dr4.metadata import files_by_region, gaia_source_hats_dir
+from lsdb_gaia.dr4.parquet_metadata import files_by_region
 from lsdb_gaia.dr4.regions import healpix_to_region_id
 from lsdb_gaia.dr4.tables import GAIA_SOURCE, check_table, table_dir
 
