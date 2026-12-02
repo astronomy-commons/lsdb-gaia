@@ -4,7 +4,7 @@ import nested_pandas as npd
 import pandas as pd
 from hats.pixel_math.healpix_pixel import HealpixPixel
 
-from lsdb_gaia.dr4.metadata import read_schema
+from lsdb_gaia.dr4.parquet_metadata import read_schema
 from lsdb_gaia.dr4.regions import overlaps
 from lsdb_gaia.dr4.storage import GAIA_DR4
 from lsdb_gaia.dr4.tables import NESTED_TABLES
