@@ -24,15 +24,21 @@ Below is an example to pull in some smaller reference tables from Gaia DR4, incl
 
 ```
 import lsdb
-import lsdb_gaia
 from dask.distributed import Client
+
+import lsdb_gaia
 
 catalog = lsdb_gaia.open_gaia_dr4(
     {
-        "rvs_epoch_parameters_single": ["rv_validity_flag", "radial_velocity", "radial_velocity_error", "obs_time_rv"],
-        "dr3_neighbourhood": ["dr3_source_id"]
+        "rvs_epoch_parameters_single": [
+            "rv_validity_flag",
+            "radial_velocity",
+            "radial_velocity_error",
+            "obs_time_rv",
+        ],
+        "dr3_neighbourhood": ["dr3_source_id"],
     },
-    search_filter=lsdb.ConeSearch(ra=13.15, dec=-72.8, radius_arcsec=2*3600)
+    search_filter=lsdb.ConeSearch(ra=13.15, dec=-72.8, radius_arcsec=2 * 3600),
 )
 
 # preview few rows:
