@@ -29,6 +29,7 @@ from dask.distributed import Client
 import lsdb_gaia
 
 catalog = lsdb_gaia.open_gaia_dr4(
+    # dictionary mapping table name to column names you'd like to select
     {
         "rvs_epoch_parameters_single": [
             "rv_validity_flag",
@@ -54,3 +55,5 @@ with Client(n_workers=2, threads_per_worker=1) as client:
 df.to_parquet("results.parquet")
 ```
 
+See tables and columns here: https://astro.gsu.edu/~way/dr4_data_model/ or 
+Please note, that six catalogs, not distributed over the Gaia DR4 ESA bucket are not available though `lsdb-gaia`: `epoch_astrometry`, `epoch_image`, `epoch_photometry_ccd`, `rvs_epoch_spectrum`, `xp_epoch_crowding`, and `xp_epoch_spectrum`. However, golden samples (G-mag brighter than 16) are still there, e.g., `epoch_astrometry_golden_sample`.
